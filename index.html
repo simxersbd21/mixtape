@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sim's 21st Mixtape &amp; Secret Letters 💌🐣</title>
+  <meta name="description" content="สมุดเฟรนด์ชิปและเทปเพลงวันเกิด 21 ปี จากพี่ๆ สตรีมเมอร์และเพื่อนๆ ถึงน้องซิม (Sim Xers)" />
+  <!-- กันไม่ให้ Google จัดทำดัชนีหน้านี้ เพื่อเก็บเป็นเซอร์ไพรส์ -->
+  <meta name="robots" content="noindex, nofollow" />
+
+  <meta property="og:title" content="Sim's 21st Mixtape & Secret Letters 💌🐣" />
+  <meta property="og:description" content="จดหมายลับและเพลงวันเกิด 21 ขวบ จากเพื่อนๆ และพี่สตรีมเมอร์ถึงน้องซิม" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#FFF8DC" />
+
+  <!-- Favicon ซองจดหมายเป็ดน้อย -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='14' width='52' height='36' rx='8' fill='%23FFF8DC' stroke='%232E2522' stroke-width='3'/%3E%3Cpath d='M8 18l24 18 24-18' fill='none' stroke='%232E2522' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='34' r='8' fill='%23C93A3A' stroke='%232E2522' stroke-width='2.2'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts ภาษาไทยแนวน่ารัก -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Itim&family=Kanit:wght@400;500;600&family=Mali:wght@400;500;600;700&family=Mitr:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css?v=20261225" />
+</head>
+<body>
+  <!-- Canvas สำหรับ Confetti -->
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- พื้นหลังโทนพาสเทลอบอุ่น -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="blob blob-butter"></div>
+    <div class="blob blob-peach"></div>
+    <div class="blob blob-apple"></div>
+  </div>
+
+  <!-- ปุ่มมุมขวาบน Copy Link -->
+  <button type="button" id="copyLinkBtn" class="copy-btn" aria-label="คัดลอกลิงก์หน้านี้" title="คัดลอกลิงก์">
+    <span class="copy-icon copy-icon-default" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 17H7A5 5 0 0 1 7 7h2"/>
+        <path d="M15 7h2a5 5 0 1 1 0 10h-2"/>
+        <line x1="8" x2="16" y1="12" y2="12"/>
+      </svg>
+    </span>
+    <span class="copy-icon copy-icon-done" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 6 9 17l-5-5"/>
+      </svg>
+    </span>
+    <span class="copy-label">Copy Link</span>
+  </button>
+
+  <!-- Toast แจ้งเตือน -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span id="toastText">คัดลอกลิงก์แล้ว!</span>
+  </div>
+
+  <div class="page-wrapper">
+    <!-- ===================================================
+         Header / Hero: Sim's 21st Mixtape & Secret Letters
+         =================================================== -->
+    <header class="hero-card fade-in-up" style="--delay: 0ms;">
+      <div class="hero-pill">
+        <span>💌</span>
+        <span>Secret Edition • For Sim Xers</span>
+        <span>🐣</span>
+      </div>
+
+      <h1 class="hero-title">Sim’s 21st Mixtape &amp; Letters</h1>
+      <p class="hero-subtitle">สมุดเฟรนด์ชิปและเทปเพลงวันเกิด 21 ขวบ จากพี่ๆ สตรีมเมอร์และเพื่อนๆ ถึงน้องซิม (6 มกราคม)</p>
+
+      <!-- แถบปุ่มลัดหลัก -->
+      <div class="hero-actions">
+        <button type="button" class="btn-primary" id="playMixtapeBtn">
+          <span>🎧</span>
+          <span>เล่น Playlist รวม (<span id="songCount">0</span> เพลง)</span>
+        </button>
+        <button type="button" class="btn-secondary" id="randomEnvelopeBtn">
+          <span>🎲</span>
+          <span>สุ่มเปิดซอง</span>
+        </button>
+        <a href="#writeSection" class="btn-ghost">
+          <span>✍️</span>
+          <span>เขียนจดหมาย</span>
+        </a>
+      </div>
+
+      <!-- สถิติเล็กๆ & ปุ่มจัดการ -->
+      <div class="hero-meta-row">
+        <span class="status-badge" id="statusBadge">กำลังเชื่อมต่อ...</span>
+        <button type="button" class="chip-btn" id="refreshBtn" title="ดึงจดหมายล่าสุด">↻ รีเฟรช</button>
+        <button type="button" class="chip-btn" id="backupBtn" title="ดาวน์โหลดจดหมายทั้งหมดเป็นไฟล์ JSON">💾 สำรอง .json</button>
+      </div>
+    </header>
+
+    <!-- ===================================================
+         Mixtape Tracklist Drawer (รวมเพลงจากเพื่อนทุกคน)
+         =================================================== -->
+    <section class="mixtape-card fade-in-up" style="--delay: 80ms;" id="mixtapeSection">
+      <div class="mixtape-head">
+        <div class="mixtape-title-row">
+          <span class="mini-vinyl" id="heroVinyl" aria-hidden="true"></span>
+          <div>
+            <h2 class="mixtape-heading">Sim’s 21st Mixtape</h2>
+            <p class="mixtape-now" id="mixtapeNowText">กดที่ชื่อเพลงในการ์ด หรือกดปุ่มด้านบนเพื่อเริ่มฟัง</p>
+          </div>
+        </div>
+        <div class="mixtape-controls">
+          <button type="button" class="chip-btn" id="prevTrackBtn" aria-label="เพลงก่อนหน้า">⏮</button>
+          <button type="button" class="chip-btn" id="nextTrackBtn" aria-label="เพลงถัดไป">⏭</button>
+          <button type="button" class="chip-btn" id="toggleTracklistBtn" aria-expanded="false">ดูรายการเพลง ▾</button>
+        </div>
+      </div>
+      <div class="tracklist-wrap" id="tracklistWrap" hidden></div>
+    </section>
+
+    <!-- ===================================================
+         Envelope Gallery (ซองจดหมายปิดผนึก)
+         =================================================== -->
+    <section class="envelopes-section fade-in-up" style="--delay: 140ms;" id="lettersWall">
+      <div class="section-header">
+        <span class="section-badge">✉️ Secret Letters (<span id="letterCount">0</span> ฉบับ)</span>
+        <h2 class="section-title">ซองจดหมายถึงน้องซิม</h2>
+        <p class="section-desc">กดที่ซองเพื่อแกะสติ๊กเกอร์เปิดอ่านจดหมายฉบับเต็ม และฟังเพลงที่แต่ละคนมอบให้ได้เลย</p>
+      </div>
+
+      <div class="envelope-grid" id="envelopeGrid">
+        <!-- ซองจดหมายจะถูกสร้างจาก JavaScript -->
+      </div>
+    </section>
+
+    <!-- ===================================================
+         Write a Letter Section
+         =================================================== -->
+    <section class="write-section fade-in-up" style="--delay: 200ms;" id="writeSection">
+      <div class="section-header">
+        <span class="section-badge">✍️ เขียนถึงน้องซิม</span>
+        <h2 class="section-title">ส่งจดหมาย + มอบเพลง 1 เพลง</h2>
+        <p class="section-desc">เขียนได้ยาวเต็มที่สูงสุด 1,500 ตัวอักษร แนบลิงก์ YouTube เพื่อฝากเพลงไว้ในการ์ดได้เลย</p>
+      </div>
+
+      <!-- ฟอร์มเขียนจดหมาย -->
+      <form class="letter-form" id="letterForm" novalidate>
+        <div class="form-grid-two">
+          <div class="control-group">
+            <label class="control-label" for="senderInput">ชื่อของคุณ *</label>
+            <input
+              type="text"
+              id="senderInput"
+              class="text-input"
+              maxlength="40"
+              placeholder="เช่น Aefsuki, Justxers..."
+              required
+            />
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="socialUrlInput">ลิงก์ช่อง Kick / TikTok / IG / X (ไม่ใส่ก็ได้)</label>
+            <input
+              type="url"
+              id="socialUrlInput"
+              class="text-input"
+              maxlength="200"
+              placeholder="https://kick.com/..."
+            />
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="youtubeInput">🎵 ลิงก์เพลง YouTube ที่อยากให้น้องซิมฟัง</label>
+          <input
+            type="url"
+            id="youtubeInput"
+            class="text-input"
+            maxlength="260"
+            placeholder="https://youtu.be/... หรือ watch?v=..."
+          />
+        </div>
+
+        <!-- พรีวิวเพลง YouTube ที่ดึงชื่อ + ปกอัตโนมัติ -->
+        <div class="yt-preview" id="ytPreview" hidden>
+          <img id="ytPreviewThumb" class="yt-thumb" alt="ปกเพลง YouTube" />
+          <div class="yt-preview-meta">
+            <span class="yt-preview-badge">🎵 ดึงเพลงสำเร็จ</span>
+            <span class="yt-preview-title" id="ytPreviewTitle">กำลังดึงชื่อเพลง...</span>
+            <span class="yt-preview-author" id="ytPreviewAuthor"></span>
+          </div>
+          <button type="button" class="chip-btn" id="clearYtBtn">ลบเพลง</button>
+        </div>
+
+        <!-- จดหมายยาว -->
+        <div class="control-group">
+          <div class="label-row">
+            <label class="control-label" for="messageInput">ข้อความถึงน้องซิม (ขึ้นย่อหน้าใหม่ได้เต็มที่) *</label>
+            <span class="char-count"><span id="charCount">0</span>/1500</span>
+          </div>
+          <textarea
+            id="messageInput"
+            class="text-area letter-textarea"
+            rows="7"
+            maxlength="1500"
+            placeholder="เขียนความในใจ คำอวยพร 21 ขวบ หรือความทรงจำที่มีร่วมกับน้องซิม..."
+            required
+          ></textarea>
+        </div>
+
+        <!-- ตกแต่งกระดาษ ฟอนต์ และตราครั่ง -->
+        <div class="decor-grid">
+          <div class="control-group">
+            <span class="control-label">ลายกระดาษจดหมาย</span>
+            <div class="pill-options" id="paperOptions">
+              <button type="button" class="pill-btn is-active" data-paper="cream">ครีมคลาสสิก</button>
+              <button type="button" class="pill-btn" data-paper="butter">เหลืองเป็ด</button>
+              <button type="button" class="pill-btn" data-paper="pink">ชมพูแอปเปิ้ล</button>
+              <button type="button" class="pill-btn" data-paper="notebook">กระดาษมีเส้น</button>
+              <button type="button" class="pill-btn" data-paper="kraft">กระดาษคราฟท์</button>
+              <button type="button" class="pill-btn" data-paper="sky">ฟ้าละมุน</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">ฟอนต์จดหมาย</span>
+            <div class="pill-options" id="fontOptions">
+              <button type="button" class="pill-btn is-active font-mali" data-font="mali">Mali</button>
+              <button type="button" class="pill-btn font-itim" data-font="itim">Itim</button>
+              <button type="button" class="pill-btn font-kanit" data-font="kanit">Kanit</button>
+              <button type="button" class="pill-btn font-mitr" data-font="mitr">Mitr</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">สติ๊กเกอร์ตราปิดซอง</span>
+            <div class="stamp-options" id="sealOptions">
+              <button type="button" class="stamp-btn is-active" data-seal="🐣">🐣</button>
+              <button type="button" class="stamp-btn" data-seal="🍎">🍎</button>
+              <button type="button" class="stamp-btn" data-seal="💌">💌</button>
+              <button type="button" class="stamp-btn" data-seal="🎂">🎂</button>
+              <button type="button" class="stamp-btn" data-seal="🎀">🎀</button>
+              <button type="button" class="stamp-btn" data-seal="🎧">🎧</button>
+              <button type="button" class="stamp-btn" data-seal="✨">✨</button>
+              <button type="button" class="stamp-btn" data-seal="💛">💛</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="submit-row">
+          <button type="submit" class="btn-primary submit-letter-btn" id="submitLetterBtn">
+            <span>ปิดผนึกและส่งซองจดหมาย 💌</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <footer class="footer">
+      <p>Made with 💛 for Sim Xers’ 21st Birthday • Mixtape &amp; Secret Letters</p>
+    </footer>
+  </div>
+
+  <!-- ===================================================
+       Floating Sticky Music Player (เล่นเสียง YouTube ต่อเนื่อง)
+       =================================================== -->
+  <aside class="floating-player" id="floatingPlayer" aria-label="เครื่องเล่นเพลงประจำการ์ด">
+    <div class="fp-head">
+      <div class="fp-info">
+        <span class="fp-vinyl" aria-hidden="true"></span>
+        <div class="fp-text">
+          <span class="fp-title" id="fpTitle">ยังไม่ได้เลือกเพลง</span>
+          <span class="fp-sub" id="fpSub">กดที่ชื่อเพลงในจดหมายเพื่อฟัง</span>
+        </div>
+      </div>
+      <div class="fp-actions">
+        <button type="button" class="fp-btn" id="fpMinimizeBtn" title="ซ่อนหน้าต่าง (เพลงยังเล่นต่อ)" aria-label="ซ่อนหน้าต่าง">–</button>
+        <button type="button" class="fp-btn fp-stop" id="fpStopBtn" title="ปิดเพลง" aria-label="ปิดเพลง">✕</button>
+      </div>
+    </div>
+    <div class="fp-frame-wrap" id="fpFrameWrap"></div>
+  </aside>
+
+  <!-- Mini Pill ตอนย่อเครื่องเล่น (เพื่อให้เปิดกลับได้ง่าย) -->
+  <button type="button" class="fp-reopen-pill" id="fpReopenPill" hidden>
+    <span class="fp-reopen-dot" aria-hidden="true"></span>
+    <span id="fpReopenText">กำลังเล่นเพลง</span>
+  </button>
+
+  <!-- ===================================================
+       Spotlight Letter Reader Modal (อ่านจดหมายฉบับเต็ม)
+       =================================================== -->
+  <div class="letter-modal" id="letterModal" hidden role="dialog" aria-modal="true" aria-label="อ่านจดหมายอวยพร">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-top">
+        <span class="modal-counter" id="modalCounter">ฉบับที่ 1 / 1</span>
+        <div class="modal-top-actions">
+          <button type="button" class="chip-btn" id="downloadLetterBtn">📸 เซฟ PNG</button>
+          <button type="button" class="modal-close" id="modalCloseBtn" aria-label="ปิดจดหมาย">✕</button>
+        </div>
+      </div>
+
+      <div class="modal-stage" id="modalStage">
+        <!-- แผ่นจดหมายจะถูกสร้างจาก JavaScript -->
+      </div>
+
+      <div class="modal-controls">
+        <button type="button" class="chip-btn modal-nav" id="modalPrevBtn">← ฉบับก่อน</button>
+        <button type="button" class="btn-primary modal-rand" id="modalRandomBtn">🎲 สุ่มซองใหม่</button>
+        <button type="button" class="chip-btn modal-nav" id="modalNextBtn">ฉบับถัดไป →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- html2canvas สำหรับเซฟจดหมายเป็นรูป PNG -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+
+  <!-- Firebase Firestore SDK (เชื่อมโปรเจกต์ simxers-bd21 คนละ Collection ไม่ปนกับบอร์ดพี่แชท) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js" defer></script>
+
+  <script src="script.js?v=20261225" defer></script>
+</body>
+</html>
