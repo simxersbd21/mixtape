@@ -60,10 +60,7 @@ function visibleSamples() {
 }
 
 function canDeleteLetter(lt) {
-  if (!lt || lt.id == null) return false;
-  const sid = String(lt.id);
-  if (sid.startsWith("sample-") || sid.startsWith("local-")) return true;
-  return readIdList(MY_SENT_IDS_KEY).includes(sid);
+  return Boolean(lt && lt.id != null);
 }
 
 /* ตัวอย่างจดหมาย 2 ฉบับ (Aefsuki & Justxers) */
