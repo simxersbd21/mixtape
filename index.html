@@ -3,39 +3,72 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sim's 21st Mixtape &amp; Secret Letters 💌🐣</title>
-  <meta name="description" content="สมุดเฟรนด์ชิปและเทปเพลงวันเกิด 21 ปี จากพี่ๆ สตรีมเมอร์และเพื่อนๆ ถึงน้องซิม (Sim Xers)" />
-  <!-- กันไม่ให้ Google จัดทำดัชนีหน้านี้ เพื่อเก็บเป็นเซอร์ไพรส์ -->
-  <meta name="robots" content="noindex, nofollow" />
+  <title>Happy 21st Birthday, Sim Xers! 🎂🐣</title>
+  <meta name="description" content="มาร่วมแต่งการ์ดอวยพรวันเกิดอายุครบ 21 ปี ให้น้องซิม (Sim Xers) กันเถอะ!" />
 
-  <meta property="og:title" content="Sim's 21st Mixtape & Secret Letters 💌🐣" />
-  <meta property="og:description" content="จดหมายลับและเพลงวันเกิด 21 ขวบ จากเพื่อนๆ และพี่สตรีมเมอร์ถึงน้องซิม" />
+  <!-- Open Graph สำหรับแชร์ลิงก์ให้พี่แชท -->
+  <meta property="og:title" content="Happy 21st Birthday, Sim Xers! 🎂🐣" />
+  <meta property="og:description" content="เป่าเทียนวันเกิด นับถอยหลังสู่วันที่ 6 มกราคม และร่วมแต่งการ์ดอวยพรติดบอร์ดให้น้องซิม" />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#FFF8DC" />
 
-  <!-- Favicon ซองจดหมายเป็ดน้อย -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='14' width='52' height='36' rx='8' fill='%23FFF8DC' stroke='%232E2522' stroke-width='3'/%3E%3Cpath d='M8 18l24 18 24-18' fill='none' stroke='%232E2522' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='34' r='8' fill='%23C93A3A' stroke='%232E2522' stroke-width='2.2'/%3E%3C/svg%3E" />
+  <!-- Favicon รูปเป็ดถือเทียนวันเกิด -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FFF8DC'/%3E%3Cpath d='M42 26c0-5-4-9-9-9s-9 4-9 9c0 2.1.7 4 1.9 5.5C19 33.2 14 38.1 14 44c0 5.5 7 9 18 9 12 0 18-4 18-11 0-4.2-2.5-7.4-6.3-8.9.2-.7.3-1.4.3-2.1z' fill='%23FFD94A' stroke='%232E2522' stroke-width='2.6' stroke-linejoin='round'/%3E%3Cpath d='M41 26.5c2.6-.3 6.2.4 6.5 2.5.3 2-3.4 2.7-6.5 2.1' fill='%23FF9E64' stroke='%232E2522' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='36.5' cy='24.5' r='2' fill='%232E2522'/%3E%3Cpath d='M26 17l7-9 7 9z' fill='%23D94B4B' stroke='%232E2522' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='33' cy='7' r='2.5' fill='%23FFD94A'/%3E%3C/svg%3E" />
 
-  <!-- Google Fonts ภาษาไทยแนวน่ารัก -->
+  <!-- Google Fonts ภาษาไทยแนวน่ารัก: Mali, Itim, Kanit, Mitr -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Itim&family=Kanit:wght@400;500;600&family=Mali:wght@400;500;600;700&family=Mitr:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css?v=20261225" />
+  <link rel="stylesheet" href="style.css?v=20261225d" />
 </head>
 <body>
-  <!-- Canvas สำหรับ Confetti -->
+  <!-- Canvas สำหรับ Confetti / พลุกระดาษสี -->
   <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
 
-  <!-- พื้นหลังโทนพาสเทลอบอุ่น -->
+  <!-- พื้นหลัง Gradient พาสเทลเคลื่อนไหวเบาๆ -->
   <div class="bg-canvas" aria-hidden="true">
     <div class="blob blob-butter"></div>
     <div class="blob blob-peach"></div>
     <div class="blob blob-apple"></div>
   </div>
 
-  <!-- ปุ่มมุมขวาบน Copy Link -->
-  <button type="button" id="copyLinkBtn" class="copy-btn" aria-label="คัดลอกลิงก์หน้านี้" title="คัดลอกลิงก์">
+  <!-- ปุ่มมุมซ้ายบนสำหรับเปิดเพลง ระหว่างทาง (Good Time) จาก Official YouTube -->
+  <button
+    type="button"
+    id="musicToggleBtn"
+    class="music-btn"
+    aria-expanded="false"
+    aria-controls="musicPanel"
+    aria-label="เปิดเพลง ระหว่างทาง (Good Time)"
+    title="ฟังเพลง ระหว่างทาง (Good Time) — BRIGHT x Thanaerng"
+  >
+    <span class="music-note" aria-hidden="true">🎵</span>
+    <span class="music-label">เปิดเพลง</span>
+  </button>
+
+  <aside class="music-panel" id="musicPanel" aria-label="เครื่องเล่นเพลง ระหว่างทาง (Good Time)">
+    <div class="music-panel-head">
+      <div class="music-title-wrap">
+        <span class="music-song-name">ระหว่างทาง (Good Time)</span>
+        <span class="music-artist">BRIGHT x Thanaerng • GMMTV</span>
+      </div>
+      <div class="music-head-actions">
+        <button type="button" class="music-icon-btn" id="musicMinimizeBtn" title="ซ่อนหน้าต่าง (เพลงยังเล่นต่อ)" aria-label="ซ่อนหน้าต่าง">–</button>
+        <button type="button" class="music-icon-btn music-stop-btn" id="musicStopBtn" title="ปิดเพลง" aria-label="ปิดเพลง">✕</button>
+      </div>
+    </div>
+    <div class="music-frame-wrap" id="musicFrameWrap"></div>
+  </aside>
+
+  <!-- ปุ่มมุมขวาบนสำหรับ Copy Link ไปแชร์ให้พี่แชท -->
+  <button
+    type="button"
+    id="copyLinkBtn"
+    class="copy-btn"
+    aria-label="คัดลอกลิงก์หน้านี้"
+    title="คัดลอกลิงก์ชวนพี่แชทมาแต่งการ์ด"
+  >
     <span class="copy-icon copy-icon-default" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M9 17H7A5 5 0 0 1 7 7h2"/>
@@ -58,156 +91,261 @@
 
   <div class="page-wrapper">
     <!-- ===================================================
-         Header / Hero: Sim's 21st Mixtape & Secret Letters
+         ส่วนที่ 1: Hero & Interactive Playground
          =================================================== -->
     <header class="hero-card fade-in-up" style="--delay: 0ms;">
       <div class="hero-pill">
-        <span>💌</span>
-        <span>Secret Edition • For Sim Xers</span>
+        <span>🎉</span>
+        <span>6 January • 21st Birthday</span>
         <span>🐣</span>
       </div>
 
-      <h1 class="hero-title">Sim’s 21st Mixtape &amp; Letters</h1>
-      <p class="hero-subtitle">สมุดเฟรนด์ชิปและเทปเพลงวันเกิด 21 ขวบ จากพี่ๆ เพื่อนๆ สตรีมเมอร์ถึงน้องซิม </p>
+      <h1 class="hero-title">
+        Sim Xers <span class="title-sub">(น้องซิม)</span>
+      </h1>
+      <p class="hero-subtitle">มาร่วมเป่าเทียนและแต่งการ์ดอวยพรอายุครบ 21 ปี ให้น้องซิมกันเถอะ!</p>
 
-      <!-- แถบปุ่มลัดหลัก -->
-      <div class="hero-actions">
-        <button type="button" class="btn-primary" id="playMixtapeBtn">
-          <span>🎧</span>
-          <span>เล่น Playlist รวม (<span id="songCount">0</span> เพลง)</span>
-        </button>
-        <button type="button" class="btn-secondary" id="randomEnvelopeBtn">
-          <span>🎲</span>
-          <span>สุ่มเปิดซอง</span>
-        </button>
-        <a href="#writeSection" class="btn-ghost">
-          <span>✍️</span>
-          <span>เขียนจดหมาย</span>
-        </a>
+      <!-- นับถอยหลังสู่วันที่ 6 มกราคม 00:00 น. (เวลาไทย) -->
+      <div class="countdown-box" id="countdownBox" aria-live="polite">
+        <div class="countdown-label" id="countdownLabel">นับถอยหลังสู่วันเกิด 6 มกราคม (เวลาไทย)</div>
+        <div class="countdown-grid" id="countdownGrid">
+          <div class="time-chip">
+            <span class="time-num" id="cdDays">00</span>
+            <span class="time-unit">วัน</span>
+          </div>
+          <div class="time-chip">
+            <span class="time-num" id="cdHours">00</span>
+            <span class="time-unit">ชั่วโมง</span>
+          </div>
+          <div class="time-chip">
+            <span class="time-num" id="cdMinutes">00</span>
+            <span class="time-unit">นาที</span>
+          </div>
+          <div class="time-chip">
+            <span class="time-num" id="cdSeconds">00</span>
+            <span class="time-unit">วินาที</span>
+          </div>
+        </div>
+        <div class="birthday-banner" id="birthdayBanner" hidden>
+          Happy 21st Birthday, Sim Xers! 🎂🐣
+        </div>
       </div>
 
-      <!-- สถิติเล็กๆ & ปุ่มจัดการ -->
-      <div class="hero-meta-row">
-        <span class="status-badge" id="statusBadge">กำลังเชื่อมต่อ...</span>
-        <button type="button" class="chip-btn" id="refreshBtn" title="ดึงจดหมายล่าสุด">↻ รีเฟรช</button>
+      <!-- เค้กวันเกิดปักเทียนเลข 21 เป่าได้ -->
+      <div class="cake-playground">
+        <div class="cake-stage" id="cakeStage">
+          <!-- ควันลอยหลังเป่าเทียน -->
+          <div class="smoke-group" aria-hidden="true">
+            <span class="smoke-puff smoke-1"></span>
+            <span class="smoke-puff smoke-2"></span>
+            <span class="smoke-puff smoke-3"></span>
+            <span class="smoke-puff smoke-4"></span>
+          </div>
+
+          <!-- เปลวไฟกดดับได้ตรงๆ -->
+          <button type="button" class="candle-flames" id="candleFlames" aria-label="กดที่เปลวไฟเพื่อเป่าเทียน">
+            <span class="flame flame-left">
+              <span class="flame-inner"></span>
+            </span>
+            <span class="flame flame-right">
+              <span class="flame-inner"></span>
+            </span>
+          </button>
+
+          <!-- เค้กวาด SVG สุดน่ารัก + เทียนเลข 21 -->
+          <svg class="cake-svg" viewBox="0 0 240 165" fill="none" aria-label="เค้กวันเกิดปักเทียนเลข 21">
+            <!-- จานรองเค้ก -->
+            <ellipse cx="120" cy="147" rx="94" ry="12" fill="#FFFDF7" stroke="#2E2522" stroke-width="2.5"/>
+            <ellipse cx="120" cy="145" rx="76" ry="7" fill="#FFEFE3" opacity="0.7"/>
+
+            <!-- เทียนเลข 21 -->
+            <g class="candles-21">
+              <!-- ไส้เทียน -->
+              <line x1="100" y1="26" x2="100" y2="36" stroke="#2E2522" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="140" y1="26" x2="140" y2="36" stroke="#2E2522" stroke-width="2.5" stroke-linecap="round"/>
+
+              <!-- เลข 2 -->
+              <text x="100" y="72" text-anchor="middle" font-family="Mitr, sans-serif" font-weight="600" font-size="44" fill="#FFD94A" stroke="#2E2522" stroke-width="2.8" paint-order="stroke fill">2</text>
+              <!-- เลข 1 -->
+              <text x="140" y="72" text-anchor="middle" font-family="Mitr, sans-serif" font-weight="600" font-size="44" fill="#E35D5D" stroke="#2E2522" stroke-width="2.8" paint-order="stroke fill">1</text>
+            </g>
+
+            <!-- ชั้นเค้กล่าง -->
+            <rect x="44" y="96" width="152" height="48" rx="14" fill="#FFE8AA" stroke="#2E2522" stroke-width="2.8"/>
+            <path d="M44 120 Q82 130 120 120 T196 120" stroke="#F4C16B" stroke-width="4" fill="none"/>
+
+            <!-- ชั้นเค้กบน + ครีมย้อย -->
+            <rect x="52" y="74" width="136" height="32" rx="13" fill="#FFFDF7" stroke="#2E2522" stroke-width="2.8"/>
+            <path d="M52 91 C62 91 64 106 75 106 C86 106 86 92 98 92 C110 92 110 109 122 109 C134 109 135 92 146 92 C157 92 158 106 169 106 C180 106 181 91 188 91" fill="#FFFDF7" stroke="#2E2522" stroke-width="2.6" stroke-linecap="round"/>
+
+            <!-- สตรอว์เบอร์รี/แอปเปิ้ลแดงจิ๋วแต่งเค้ก -->
+            <circle cx="72" cy="83" r="6.5" fill="#D94B4B" stroke="#2E2522" stroke-width="2"/>
+            <circle cx="168" cy="83" r="6.5" fill="#D94B4B" stroke="#2E2522" stroke-width="2"/>
+            <circle cx="96" cy="84" r="2.8" fill="#FFD94A"/>
+            <circle cx="144" cy="84" r="2.8" fill="#FFD94A"/>
+            <circle cx="120" cy="82" r="2.5" fill="#FF9E9E"/>
+            <circle cx="80" cy="130" r="2.5" fill="#D94B4B" opacity="0.65"/>
+            <circle cx="120" cy="134" r="2.5" fill="#D94B4B" opacity="0.65"/>
+            <circle cx="160" cy="130" r="2.5" fill="#D94B4B" opacity="0.65"/>
+          </svg>
+        </div>
+
+        <button type="button" id="blowBtn" class="btn-primary cake-btn">
+          <span id="blowBtnIcon">💨</span>
+          <span id="blowBtnText">เป่าเทียนวันเกิด!</span>
+        </button>
+        <p class="cake-hint" id="cakeHint">กดที่เปลวไฟหรือปุ่มด้านบนเพื่อเป่าเทียน 🎂</p>
+      </div>
+
+      <!-- น้องเป็ดเดินเล่น / กดทักทายได้ -->
+      <div class="duck-track" aria-label="น้องเป็ดเดินเล่น กดทักทายได้">
+        <div class="duck-walker" id="duckWalker">
+          <span class="duck-speech" id="duckSpeech" role="status" aria-live="polite">ก๊าบ! กดทักทายเราได้นะ</span>
+          <button type="button" class="duck-btn" id="duckBtn" aria-label="กดเล่นกับน้องเป็ด">
+            <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M40 24c0-5-4-9-9-9s-9 4-9 9c0 2.1.7 4 1.9 5.5C17 31.2 12 36.1 12 42c0 5.5 7 9 18 9 12 0 18-4 18-11 0-4.2-2.5-7.4-6.3-8.9.2-.7.3-1.4.3-2.1z" fill="#FFD94A" stroke="#2E2522" stroke-width="2.8" stroke-linejoin="round"/>
+              <path d="M39 24.5c2.6-.3 6.2.4 6.5 2.5.3 2-3.4 2.7-6.5 2.1" fill="#FF9E64" stroke="#2E2522" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="34.5" cy="22.5" r="2.2" fill="#2E2522"/>
+              <circle cx="35.3" cy="21.8" r="0.8" fill="#FFFFFF"/>
+              <path d="M23 38c3.5 3.5 10.5 3.5 13 0" stroke="#2E2522" stroke-width="2.3" stroke-linecap="round"/>
+              <!-- หมวกปาร์ตี้จิ๋ว -->
+              <path d="M25 16l6-9 5 9z" fill="#D94B4B" stroke="#2E2522" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="31" cy="6.5" r="2.4" fill="#FFE270" stroke="#2E2522" stroke-width="1.6"/>
+            </svg>
+          </button>
+        </div>
       </div>
     </header>
 
     <!-- ===================================================
-         Mixtape Tracklist Drawer (รวมเพลงจากเพื่อนทุกคน)
+         ส่วนที่ 2: สตูดิโอตกแต่งการ์ด (Card Decorator)
          =================================================== -->
-    <section class="mixtape-card fade-in-up" style="--delay: 80ms;" id="mixtapeSection">
-      <div class="mixtape-head">
-        <div class="mixtape-title-row">
-          <span class="mini-vinyl" id="heroVinyl" aria-hidden="true"></span>
-          <div>
-            <h2 class="mixtape-heading">Sim’s 21st Mixtape</h2>
-            <p class="mixtape-now" id="mixtapeNowText">กดที่ชื่อเพลงในการ์ด หรือกดปุ่มด้านบนเพื่อเริ่มฟัง</p>
+    <section class="studio-section fade-in-up" style="--delay: 120ms;" id="decorator">
+      <div class="section-header">
+        <span class="section-badge">✨ DIY Card Studio</span>
+        <h2 class="section-title">สตูดิโอแต่งการ์ดอวยพร</h2>
+        <p class="section-desc">ออกแบบการ์ดในแบบของคุณ ลากสติ๊กเกอร์วางได้ตามใจ แล้วส่งขึ้นบอร์ดหรือเซฟเป็นรูปได้เลย!</p>
+      </div>
+
+      <div class="studio-layout">
+        <!-- Live Preview Card -->
+        <div class="preview-column">
+          <div class="preview-stage">
+            <div
+              id="cardPreview"
+              class="wish-card card-editor paper-butter washi-butter align-center size-md font-mali"
+            >
+              <!-- เทปวาชิแปะด้านบน -->
+              <div class="washi-tape" id="previewWashi" aria-hidden="true"></div>
+
+              <!-- เนื้อหาข้อความ -->
+              <div class="card-inner">
+                <div class="card-header-mini">🎂 21st Birthday • Sim Xers</div>
+                <div class="card-message" id="previewMessage">สุขสันต์วันเกิดอายุครบ 21 ปีนะน้องซิม ขอให้มีความสุขมากๆ สุขภาพแข็งแรง สตรีมสนุกทุกวันเลย!</div>
+                <div class="card-from">— จาก <span id="previewSender">ย่าย่า</span></div>
+              </div>
+
+              <!-- เลเยอร์สำหรับลากวางสติ๊กเกอร์ -->
+              <div class="sticker-layer" id="stickerLayer" aria-label="พื้นที่วางสติ๊กเกอร์"></div>
+            </div>
+          </div>
+
+          <!-- แถบจัดการสติ๊กเกอร์ที่เลือก -->
+          <div class="sticker-actions">
+            <span class="sticker-tip">💡 แตะสติ๊กเกอร์ด้านล่างเพื่อแปะ แล้วลากวางบนการ์ดได้เลย</span>
+            <div class="sticker-btn-row">
+              <button type="button" class="chip-btn" id="rotateStickerBtn" disabled>↻ หมุน</button>
+              <button type="button" class="chip-btn" id="deleteStickerBtn" disabled>✕ ลบชิ้นนี้</button>
+              <button type="button" class="chip-btn chip-danger" id="clearStickersBtn">ล้างสติ๊กเกอร์</button>
+            </div>
+          </div>
+
+          <!-- ปุ่มส่งขึ้นบอร์ด & ดาวน์โหลด PNG -->
+          <div class="preview-cta">
+            <button type="button" id="submitCardBtn" class="btn-primary">
+              <span>ส่งการ์ดขึ้นบอร์ด 💌</span>
+            </button>
+            <button type="button" id="downloadCardBtn" class="btn-secondary">
+              <span>ดาวน์โหลดรูป (PNG)</span>
+            </button>
           </div>
         </div>
-        <div class="mixtape-controls">
-          <button type="button" class="chip-btn" id="prevTrackBtn" aria-label="เพลงก่อนหน้า">⏮</button>
-          <button type="button" class="chip-btn" id="nextTrackBtn" aria-label="เพลงถัดไป">⏭</button>
-          <button type="button" class="chip-btn" id="toggleTracklistBtn" aria-expanded="false">ดูรายการเพลง ▾</button>
-        </div>
-      </div>
-      <div class="tracklist-wrap" id="tracklistWrap" hidden></div>
-    </section>
 
-    <!-- ===================================================
-         Envelope Gallery (ซองจดหมายปิดผนึก)
-         =================================================== -->
-    <section class="envelopes-section fade-in-up" style="--delay: 140ms;" id="lettersWall">
-      <div class="section-header">
-        <span class="section-badge">✉️ Secret Letters (<span id="letterCount">0</span> ฉบับ)</span>
-        <h2 class="section-title">ซองจดหมายถึงน้องซิม</h2>
-        <p class="section-desc">กดที่ซองเพื่อแกะสติ๊กเกอร์เปิดอ่านจดหมายฉบับเต็ม และฟังเพลงที่แต่ละคนมอบให้ได้เลย</p>
-      </div>
-
-      <div class="envelope-grid" id="envelopeGrid">
-        <!-- ซองจดหมายจะถูกสร้างจาก JavaScript -->
-      </div>
-    </section>
-
-    <!-- ===================================================
-         Write a Letter Section
-         =================================================== -->
-    <section class="write-section fade-in-up" style="--delay: 200ms;" id="writeSection">
-      <div class="section-header">
-        <span class="section-badge">✍️ เขียนถึงน้องซิม</span>
-        <h2 class="section-title">ส่งจดหมาย + มอบเพลง 1 เพลง</h2>
-        <p class="section-desc">เขียนได้ยาวเต็มที่สูงสุด 1,500 ตัวอักษร แนบลิงก์ YouTube เพื่อฝากเพลงไว้ในการ์ดได้เลย</p>
-      </div>
-
-      <!-- ฟอร์มเขียนจดหมาย -->
-      <form class="letter-form" id="letterForm" novalidate>
-        <div class="form-grid-two">
+        <!-- แผงควบคุมการตกแต่ง -->
+        <div class="controls-column">
+          <!-- ข้อความและชื่อผู้ส่ง -->
           <div class="control-group">
-            <label class="control-label" for="senderInput">ชื่อของคุณ *</label>
+            <label class="control-label" for="senderInput">ชื่อผู้ส่ง (ไม่ใส่ก็ได้)</label>
             <input
               type="text"
               id="senderInput"
               class="text-input"
-              maxlength="40"
-              placeholder="เช่น Aefsuki, Justxers..."
-              required
+              maxlength="32"
+              placeholder="เช่น ย่าย่า, เฮียเฮีย, เจ่เจ้..."
+              value="ย่าย่า"
             />
           </div>
 
-        <div class="control-group">
-          <label class="control-label" for="youtubeInput">🎵 ลิงก์เพลง YouTube ที่อยากให้น้องซิมฟัง</label>
-          <input
-            type="url"
-            id="youtubeInput"
-            class="text-input"
-            maxlength="260"
-            placeholder="https://youtu.be/... หรือ watch?v=..."
-          />
-        </div>
-
-        <!-- พรีวิวเพลง YouTube ที่ดึงชื่อ + ปกอัตโนมัติ -->
-        <div class="yt-preview" id="ytPreview" hidden>
-          <img id="ytPreviewThumb" class="yt-thumb" alt="ปกเพลง YouTube" />
-          <div class="yt-preview-meta">
-            <span class="yt-preview-badge">🎵 ดึงเพลงสำเร็จ</span>
-            <span class="yt-preview-title" id="ytPreviewTitle">กำลังดึงชื่อเพลง...</span>
-            <span class="yt-preview-author" id="ytPreviewAuthor"></span>
-          </div>
-          <button type="button" class="chip-btn" id="clearYtBtn">ลบเพลง</button>
-        </div>
-
-        <!-- จดหมายยาว -->
-        <div class="control-group">
-          <div class="label-row">
-            <label class="control-label" for="messageInput">ข้อความถึงน้องซิม</label>
-            <span class="char-count"><span id="charCount">0</span>/1500</span>
-          </div>
-          <textarea
-            id="messageInput"
-            class="text-area letter-textarea"
-            rows="7"
-            maxlength="1500"
-            placeholder="เขียนความในใจ คำอวยพร 21 ขวบ หรือความทรงจำที่มีร่วมกับน้องซิม..."
-            required
-          ></textarea>
-        </div>
-
-        <!-- ตกแต่งกระดาษ ฟอนต์ และตราครั่ง -->
-        <div class="decor-grid">
           <div class="control-group">
-            <span class="control-label">ลายกระดาษจดหมาย</span>
-            <div class="pill-options" id="paperOptions">
-              <button type="button" class="pill-btn is-active" data-paper="cream">ครีมคลาสสิก</button>
-              <button type="button" class="pill-btn" data-paper="butter">เหลืองเป็ด</button>
-              <button type="button" class="pill-btn" data-paper="pink">ชมพูแอปเปิ้ล</button>
-              <button type="button" class="pill-btn" data-paper="notebook">กระดาษมีเส้น</button>
-              <button type="button" class="pill-btn" data-paper="kraft">กระดาษคราฟท์</button>
-              <button type="button" class="pill-btn" data-paper="sky">ฟ้าละมุน</button>
+            <div class="label-row">
+              <label class="control-label" for="messageInput">คำอวยพร</label>
+              <span class="char-count"><span id="charCount">0</span>/260</span>
+            </div>
+            <textarea
+              id="messageInput"
+              class="text-area"
+              rows="3"
+              maxlength="260"
+              placeholder="เขียนคำอวยพรให้น้องซิมอายุครบ 21 ปี..."
+            >สุขสันต์วันเกิดอายุครบ 21 ปีนะน้องซิม ขอให้มีความสุขมากๆ สุขภาพแข็งแรง สตรีมสนุกทุกวันเลย!</textarea>
+          </div>
+
+          <!-- ลายกระดาษการ์ด -->
+          <div class="control-group">
+            <span class="control-label">ลายกระดาษการ์ด</span>
+            <div class="swatch-grid" id="paperOptions">
+              <button type="button" class="paper-btn is-active" data-paper="butter" title="เหลืองเป็ด">
+                <span class="paper-swatch paper-butter"></span><span>เหลืองเป็ด</span>
+              </button>
+              <button type="button" class="paper-btn" data-paper="cream" title="ครีม">
+                <span class="paper-swatch paper-cream"></span><span>ครีม</span>
+              </button>
+              <button type="button" class="paper-btn" data-paper="pink" title="ชมพูแอปเปิ้ล">
+                <span class="paper-swatch paper-pink"></span><span>แอปเปิ้ล</span>
+              </button>
+              <button type="button" class="paper-btn" data-paper="sky" title="ฟ้าอ่อน">
+                <span class="paper-swatch paper-sky"></span><span>ฟ้าอ่อน</span>
+              </button>
+              <button type="button" class="paper-btn" data-paper="gingham" title="ลายตาราง Gingham">
+                <span class="paper-swatch paper-gingham"></span><span>Gingham</span>
+              </button>
+              <button type="button" class="paper-btn" data-paper="polka" title="ลายจุด Polka Dot">
+                <span class="paper-swatch paper-polka"></span><span>Polka Dot</span>
+              </button>
+              <button type="button" class="paper-btn" data-paper="notebook" title="สมุดโน้ตมีเส้น">
+                <span class="paper-swatch paper-notebook"></span><span>สมุดโน้ต</span>
+              </button>
+              <button type="button" class="paper-btn" data-paper="peachcheck" title="ตารางพีช">
+                <span class="paper-swatch paper-peachcheck"></span><span>ตารางพีช</span>
+              </button>
             </div>
           </div>
 
+          <!-- เทปวาชิ -->
           <div class="control-group">
-            <span class="control-label">ฟอนต์จดหมาย</span>
+            <span class="control-label">เทปวาชิ (Washi Tape)</span>
+            <div class="pill-options" id="washiOptions">
+              <button type="button" class="pill-btn is-active" data-washi="butter">เหลืองลายทาง</button>
+              <button type="button" class="pill-btn" data-washi="apple">แอปเปิ้ลจุด</button>
+              <button type="button" class="pill-btn" data-washi="peach">พีชตาราง</button>
+              <button type="button" class="pill-btn" data-washi="mint">ฟ้าพาสเทล</button>
+              <button type="button" class="pill-btn" data-washi="none">ไม่แปะเทป</button>
+            </div>
+          </div>
+
+          <!-- ฟอนต์ภาษาไทย -->
+          <div class="control-group">
+            <span class="control-label">ฟอนต์ภาษาไทย</span>
             <div class="pill-options" id="fontOptions">
               <button type="button" class="pill-btn is-active font-mali" data-font="mali">Mali</button>
               <button type="button" class="pill-btn font-itim" data-font="itim">Itim</button>
@@ -216,93 +354,118 @@
             </div>
           </div>
 
+          <!-- สีตัวอักษร + ขนาด + จัดตำแหน่ง -->
+          <div class="control-row">
+            <div class="control-group flex-1">
+              <span class="control-label">สีข้อความ</span>
+              <div class="color-options" id="colorOptions">
+                <button type="button" class="color-dot is-active" data-color="#2E2522" style="--c:#2E2522" aria-label="น้ำตาลเข้ม"></button>
+                <button type="button" class="color-dot" data-color="#B83232" style="--c:#B83232" aria-label="แดงแอปเปิ้ล"></button>
+                <button type="button" class="color-dot" data-color="#6E4B3A" style="--c:#6E4B3A" aria-label="โกโก้"></button>
+                <button type="button" class="color-dot" data-color="#9E3B6E" style="--c:#9E3B6E" aria-label="เบอร์รี"></button>
+                <button type="button" class="color-dot" data-color="#2F487A" style="--c:#2F487A" aria-label="น้ำเงินหม่น"></button>
+                <button type="button" class="color-dot" data-color="#2E664C" style="--c:#2E664C" aria-label="เขียวมิ้นต์เข้ม"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="control-row two-col">
+            <div class="control-group">
+              <span class="control-label">จัดตำแหน่ง</span>
+              <div class="pill-options" id="alignOptions">
+                <button type="button" class="pill-btn" data-align="left">ชิดซ้าย</button>
+                <button type="button" class="pill-btn is-active" data-align="center">กึ่งกลาง</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">ขนาดอักษร</span>
+              <div class="pill-options" id="sizeOptions">
+                <button type="button" class="pill-btn" data-size="sm">เล็ก</button>
+                <button type="button" class="pill-btn is-active" data-size="md">กลาง</button>
+                <button type="button" class="pill-btn" data-size="lg">ใหญ่</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ถาดสติ๊กเกอร์ -->
           <div class="control-group">
-            <span class="control-label">สติ๊กเกอร์ตราปิดซอง</span>
-            <div class="stamp-options" id="sealOptions">
-              <button type="button" class="stamp-btn is-active" data-seal="🐣">🐣</button>
-              <button type="button" class="stamp-btn" data-seal="🍎">🍎</button>
-              <button type="button" class="stamp-btn" data-seal="💌">💌</button>
-              <button type="button" class="stamp-btn" data-seal="🎂">🎂</button>
-              <button type="button" class="stamp-btn" data-seal="🎀">🎀</button>
-              <button type="button" class="stamp-btn" data-seal="🎧">🎧</button>
-              <button type="button" class="stamp-btn" data-seal="✨">✨</button>
-              <button type="button" class="stamp-btn" data-seal="💛">💛</button>
+            <span class="control-label">ถาดสติ๊กเกอร์ (แตะเพื่อแปะบนการ์ด)</span>
+            <div class="sticker-tray" id="stickerTray">
+              <button type="button" class="sticker-stamp" data-emoji="🐣" aria-label="เป็ด">🐣</button>
+              <button type="button" class="sticker-stamp" data-emoji="🍎" aria-label="แอปเปิ้ล">🍎</button>
+              <button type="button" class="sticker-stamp" data-emoji="🎂" aria-label="เค้ก">🎂</button>
+              <button type="button" class="sticker-stamp" data-emoji="🎀" aria-label="โบว์">🎀</button>
+              <button type="button" class="sticker-stamp" data-emoji="✨" aria-label="ประกาย">✨</button>
+              <button type="button" class="sticker-stamp" data-emoji="💖" aria-label="หัวใจ">💖</button>
+              <button type="button" class="sticker-stamp" data-emoji="🧸" aria-label="หมีน้อย">🧸</button>
+              <button type="button" class="sticker-stamp" data-emoji="🎉" aria-label="พลุกระดาษ">🎉</button>
+              <button type="button" class="sticker-stamp" data-emoji="💌" aria-label="จดหมายรัก">💌</button>
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="submit-row">
-          <button type="submit" class="btn-primary submit-letter-btn" id="submitLetterBtn">
-            <span>ปิดผนึกและส่งซองจดหมาย 💌</span>
+    <!-- ===================================================
+         ส่วนที่ 3: บอร์ดรวมการ์ดอวยพร (Wish Wall)
+         =================================================== -->
+    <section class="wall-section fade-in-up" style="--delay: 200ms;" id="wishWall">
+      <div class="section-header">
+        <div class="wall-top-row">
+          <span class="section-badge">💌 Wish Wall</span>
+          <span class="storage-badge" id="storageBadge">กำลังเชื่อมต่อบอร์ดออนไลน์...</span>
+          <button type="button" class="chip-btn" id="refreshWishesBtn" title="ดึงการ์ดล่าสุด">↻ รีเฟรชการ์ด</button>
+        </div>
+        <h2 class="section-title">บอร์ดรวมการ์ดอวยพร (<span id="wishCount">0</span> ใบ)</h2>
+        <div class="wall-actions">
+          <button type="button" class="btn-primary random-wish-btn" id="randomWishBtn">
+            <span>🎲</span>
+            <span>สุ่มเปิดอ่านการ์ด</span>
           </button>
         </div>
-      </form>
+      </div>
+
+      <div class="wish-board" id="wishBoard">
+        <!-- การ์ดจะถูก render ด้วย JavaScript -->
+      </div>
     </section>
 
     <footer class="footer">
-      <p>Made with 💛 for Sim Xers’ 21st Birthday • Mixtape &amp; Secret Letters</p>
+      <p>Made with 💛 for Sim Xers' 21st Birthday • 6 January</p>
     </footer>
   </div>
 
-  <!-- ===================================================
-       Floating Sticky Music Player (เล่นเสียง YouTube ต่อเนื่อง)
-       =================================================== -->
-  <aside class="floating-player" id="floatingPlayer" aria-label="เครื่องเล่นเพลงประจำการ์ด">
-    <div class="fp-head">
-      <div class="fp-info">
-        <span class="fp-vinyl" aria-hidden="true"></span>
-        <div class="fp-text">
-          <span class="fp-title" id="fpTitle">ยังไม่ได้เลือกเพลง</span>
-          <span class="fp-sub" id="fpSub">กดที่ชื่อเพลงในจดหมายเพื่อฟัง</span>
-        </div>
-      </div>
-      <div class="fp-actions">
-        <button type="button" class="fp-btn" id="fpMinimizeBtn" title="ซ่อนหน้าต่าง (เพลงยังเล่นต่อ)" aria-label="ซ่อนหน้าต่าง">–</button>
-        <button type="button" class="fp-btn fp-stop" id="fpStopBtn" title="ปิดเพลง" aria-label="ปิดเพลง">✕</button>
-      </div>
-    </div>
-    <div class="fp-frame-wrap" id="fpFrameWrap"></div>
-  </aside>
-
-  <!-- Mini Pill ตอนย่อเครื่องเล่น (เพื่อให้เปิดกลับได้ง่าย) -->
-  <button type="button" class="fp-reopen-pill" id="fpReopenPill" hidden>
-    <span class="fp-reopen-dot" aria-hidden="true"></span>
-    <span id="fpReopenText">กำลังเล่นเพลง</span>
-  </button>
-
-  <!-- ===================================================
-       Spotlight Letter Reader Modal (อ่านจดหมายฉบับเต็ม)
-       =================================================== -->
-  <div class="letter-modal" id="letterModal" hidden role="dialog" aria-modal="true" aria-label="อ่านจดหมายอวยพร">
-    <div class="modal-backdrop" id="modalBackdrop"></div>
-    <div class="modal-dialog">
-      <div class="modal-top">
-        <span class="modal-counter" id="modalCounter">ฉบับที่ 1 / 1</span>
-        <div class="modal-top-actions">
-          <button type="button" class="chip-btn" id="downloadLetterBtn">📸 เซฟ PNG</button>
-          <button type="button" class="modal-close" id="modalCloseBtn" aria-label="ปิดจดหมาย">✕</button>
-        </div>
+  <!-- Popup Modal สำหรับสุ่ม/ขยายเปิดอ่านการ์ด (การ์ดยังอยู่บนบอร์ดไม่ถูกลบ) -->
+  <div class="wish-modal" id="wishModal" hidden role="dialog" aria-modal="true" aria-label="เปิดอ่านการ์ดอวยพร">
+    <div class="wish-modal-backdrop" id="wishModalBackdrop"></div>
+    <div class="wish-modal-dialog">
+      <div class="wish-modal-top">
+        <span class="wish-modal-counter" id="wishModalCounter">ใบที่ 1 / 1</span>
+        <button type="button" class="wish-modal-close" id="wishModalClose" aria-label="ปิดหน้าต่างอ่านการ์ด">✕</button>
       </div>
 
-      <div class="modal-stage" id="modalStage">
-        <!-- แผ่นจดหมายจะถูกสร้างจาก JavaScript -->
+      <div class="wish-modal-stage" id="wishModalStage">
+        <!-- การ์ดที่สุ่ม/เลือกจะแสดงตรงนี้ -->
       </div>
 
-      <div class="modal-controls">
-        <button type="button" class="chip-btn modal-nav" id="modalPrevBtn">← ฉบับก่อน</button>
-        <button type="button" class="btn-primary modal-rand" id="modalRandomBtn">🎲 สุ่มซองใหม่</button>
-        <button type="button" class="chip-btn modal-nav" id="modalNextBtn">ฉบับถัดไป →</button>
+      <div class="wish-modal-reactions" id="wishModalReactions"></div>
+
+      <div class="wish-modal-controls">
+        <button type="button" class="chip-btn modal-nav-btn" id="wishModalPrev">← ใบก่อนหน้า</button>
+        <button type="button" class="btn-primary modal-random-btn" id="wishModalRandom">🎲 สุ่มใบใหม่</button>
+        <button type="button" class="chip-btn modal-nav-btn" id="wishModalNext">ใบถัดไป →</button>
       </div>
     </div>
   </div>
 
-  <!-- html2canvas สำหรับเซฟจดหมายเป็นรูป PNG -->
+  <!-- html2canvas สำหรับดาวน์โหลดการ์ดเป็นรูป PNG -->
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
 
-  <!-- Firebase Firestore SDK (เชื่อมโปรเจกต์ simxers-bd21 คนละ Collection ไม่ปนกับบอร์ดพี่แชท) -->
+  <!-- Firebase Firestore SDK (พร้อมใช้งานออนไลน์ทันทีเมื่อใส่ firebaseConfig ใน script.js) -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" defer></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js" defer></script>
 
-  <script src="script.js?v=20261225" defer></script>
+  <script src="script.js?v=20261225d" defer></script>
 </body>
 </html>
