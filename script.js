@@ -1,13 +1,7 @@
 /* =====================================================================
-   Sim's 21st Mixtape & Secret Letters (VIP Friends & Streamers Edition)
+   Sim's 21st Mixtape & Secret Letters — GRAND CELEBRATION EDITION
    ===================================================================== */
 
-/* =====================================================================
-   [การตั้งค่าหลัก]
-   ใช้โปรเจกต์ Firebase "simxers-bd21" เดียวกัน แต่แยกคอลเลกชันเป็น
-   "simxers_bd21_friends" เพื่อไม่ให้ปนกับบอร์ดพี่แชท 200+ ใบ
-   (อย่าลืมเพิ่ม Rules ของ simxers_bd21_friends ตาม README.md!)
-   ===================================================================== */
 const FIRESTORE_COLLECTION = "simxers_bd21_friends";
 const firebaseConfig = {
   apiKey: "AIzaSyDUj0XFVP_80mM0gKQkFOVSih_Hz1l-YRE",
@@ -34,34 +28,6 @@ if (window.firebase && typeof window.firebase.initializeApp === "function") {
 const LOCAL_KEY = "simxers_bd21_friends_local_v2";
 const CACHE_KEY = "simxers_bd21_friends_cache_v1";
 const CACHE_TTL_MS = 5 * 60 * 1000;
-const MY_SENT_IDS_KEY = "simxers_bd21_friends_mine_v1";
-const HIDDEN_SAMPLES_KEY = "simxers_bd21_friends_hidden_samples_v1";
-
-function readIdList(key) {
-  try {
-    const arr = JSON.parse(localStorage.getItem(key) || "[]");
-    return Array.isArray(arr) ? arr.map(String) : [];
-  } catch { return []; }
-}
-
-function addIdToList(key, id) {
-  const sid = String(id || "");
-  if (!sid) return;
-  const list = readIdList(key);
-  if (!list.includes(sid)) {
-    list.push(sid);
-    try { localStorage.setItem(key, JSON.stringify(list)); } catch {}
-  }
-}
-
-function visibleSamples() {
-  const hidden = new Set(readIdList(HIDDEN_SAMPLES_KEY));
-  return SAMPLE_LETTERS.filter((s) => !hidden.has(String(s.id)));
-}
-
-function canDeleteLetter(lt) {
-  return Boolean(lt && lt.id != null);
-}
 
 /* ตัวอย่างจดหมาย 2 ฉบับ (Aefsuki & Justxers) */
 const SAMPLE_LETTERS = [
@@ -101,29 +67,22 @@ const SAMPLE_LETTERS = [
   }
 ];
 
+const REDUCE_MOTION =
+  Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
 /* =====================================================================
-   Helpers: Toast, Safe URL, Date, YouTube Parser
+   Helpers: Toast, Dates, YouTube Parser
    ===================================================================== */
 const toastEl = document.getElementById("toast");
 const toastTextEl = document.getElementById("toastText");
 let toastTimer = null;
 
-function showToast(msg, ms = 2000) {
+function showToast(msg, ms = 2100) {
   if (!toastEl || !toastTextEl) return;
   toastTextEl.textContent = msg;
   toastEl.classList.add("is-visible");
   window.clearTimeout(toastTimer);
   toastTimer = window.setTimeout(() => toastEl.classList.remove("is-visible"), ms);
-}
-
-function sanitizeHttpUrl(raw) {
-  if (!raw) return "";
-  try {
-    const parsed = new URL(String(raw).trim());
-    return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.href : "";
-  } catch {
-    return "";
-  }
 }
 
 function toMillis(val) {
@@ -240,12 +199,12 @@ if (copyLinkBtn) {
 }
 
 /* =====================================================================
-   Confetti Engine
+   GRAND Fireworks & Confetti Engine
    ===================================================================== */
 const confettiCanvas = document.getElementById("confettiCanvas");
 const confettiCtx = confettiCanvas ? confettiCanvas.getContext("2d") : null;
-let confettiParticles = [];
-let confettiRaf = null;
+let particles = [];
+let fxRaf = null;
 
 function resizeConfetti() {
   if (!confettiCanvas) return;
@@ -255,55 +214,203 @@ function resizeConfetti() {
 window.addEventListener("resize", resizeConfetti);
 resizeConfetti();
 
-function launchConfetti(x = window.innerWidth / 2, y = window.innerHeight * 0.35, count = 48) {
-  if (!confettiCtx) return;
-  const colors = ["#FFD94A", "#FFF3B0", "#C93A3A", "#FFA987", "#FFE5EC", "#90CDF4"];
+const FX_COLORS = ["#FFD94A", "#FFF3A1", "#D94B4B", "#FF9E80", "#FFE5EC", "#9BD0FF", "#FFAD60", "#FFFFFF"];
+
+function launchConfetti(x = window.innerWidth / 2, y = window.innerHeight * 0.35, count = 52) {
+  if (!confettiCtx || REDUCE_MOTION) return;
   for (let i = 0; i < count; i++) {
     const angle = Math.random() * Math.PI * 2;
-    const speed = 2.8 + Math.random() * 6.5;
-    confettiParticles.push({
+    const speed = 3 + Math.random() * 8;
+    particles.push({
+      kind: Math.random() > 0.3 ? "rect" : "circle",
       x, y,
       vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed - 3.5,
-      size: 6 + Math.random() * 5,
-      color: colors[Math.floor(Math.random() * colors.length)],
+      vy: Math.sin(angle) * speed - (3 + Math.random() * 3),
+      size: 6 + Math.random() * 6,
+      color: FX_COLORS[Math.floor(Math.random() * FX_COLORS.length)],
       rot: Math.random() * 360,
-      vr: (Math.random() - 0.5) * 14,
-      g: 0.16 + Math.random() * 0.06,
-      alpha: 1
+      vr: (Math.random() - 0.5) * 16,
+      g: 0.14 + Math.random() * 0.08,
+      alpha: 1,
+      decay: 0.008 + Math.random() * 0.005
     });
   }
-  if (!confettiRaf) tickConfetti();
+  if (!fxRaf) tickFx();
 }
 
-function tickConfetti() {
+function launchFireworkBurst(x, y, count = 46) {
+  if (!confettiCtx || REDUCE_MOTION) return;
+  const baseColor = FX_COLORS[Math.floor(Math.random() * FX_COLORS.length)];
+  for (let i = 0; i < count; i++) {
+    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
+    const speed = 3.2 + Math.random() * 5.8;
+    particles.push({
+      kind: "spark",
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      size: 3.5 + Math.random() * 3,
+      color: i % 3 === 0 ? "#FFD94A" : baseColor,
+      rot: 0,
+      vr: 0,
+      g: 0.06,
+      alpha: 1,
+      decay: 0.013 + Math.random() * 0.008
+    });
+  }
+  if (!fxRaf) tickFx();
+}
+
+function fireGrandFireworks() {
+  if (REDUCE_MOTION) {
+    showToast("Happy 21st Birthday, Sim Xers! 🎆🎂", 2600);
+    return;
+  }
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  const spots = [
+    [w * 0.22, h * 0.28, 0],
+    [w * 0.78, h * 0.26, 220],
+    [w * 0.5, h * 0.22, 420],
+    [w * 0.34, h * 0.42, 680],
+    [w * 0.68, h * 0.38, 860]
+  ];
+  spots.forEach(([x, y, delay]) => {
+    window.setTimeout(() => {
+      launchFireworkBurst(x, y, 48);
+      launchConfetti(x, y, 28);
+    }, delay);
+  });
+  showToast("Happy 21st Birthday Sim Xers!! 🎆🎉🐣", 2800);
+}
+
+function tickFx() {
   if (!confettiCtx) return;
   confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-  confettiParticles = confettiParticles.filter((p) => {
+  particles = particles.filter((p) => {
     p.x += p.vx;
     p.y += p.vy;
     p.vy += p.g;
+    p.vx *= 0.985;
     p.rot += p.vr;
-    p.alpha -= 0.01;
-    if (p.alpha <= 0 || p.y > confettiCanvas.height + 30) return false;
+    p.alpha -= p.decay;
+    if (p.alpha <= 0 || p.y > confettiCanvas.height + 40) return false;
+
     confettiCtx.save();
     confettiCtx.globalAlpha = p.alpha;
     confettiCtx.translate(p.x, p.y);
-    confettiCtx.rotate((p.rot * Math.PI) / 180);
     confettiCtx.fillStyle = p.color;
-    confettiCtx.fillRect(-p.size / 2, -p.size * 0.35, p.size, p.size * 0.7);
+
+    if (p.kind === "spark") {
+      confettiCtx.shadowBlur = 10;
+      confettiCtx.shadowColor = p.color;
+      confettiCtx.beginPath();
+      confettiCtx.arc(0, 0, p.size, 0, Math.PI * 2);
+      confettiCtx.fill();
+    } else if (p.kind === "circle") {
+      confettiCtx.beginPath();
+      confettiCtx.arc(0, 0, p.size * 0.42, 0, Math.PI * 2);
+      confettiCtx.fill();
+    } else {
+      confettiCtx.rotate((p.rot * Math.PI) / 180);
+      confettiCtx.fillRect(-p.size / 2, -p.size * 0.35, p.size, p.size * 0.7);
+    }
     confettiCtx.restore();
     return true;
   });
-  confettiRaf = confettiParticles.length ? window.requestAnimationFrame(tickConfetti) : null;
+  fxRaf = particles.length ? window.requestAnimationFrame(tickFx) : null;
 }
+
+const fireworksBtn = document.getElementById("fireworksBtn");
+if (fireworksBtn) {
+  fireworksBtn.addEventListener("click", fireGrandFireworks);
+}
+
+/* =====================================================================
+   Poppable Floating Pastel Balloons
+   ===================================================================== */
+const balloonLayer = document.getElementById("balloonLayer");
+const BALLOON_COLORS = [
+  "radial-gradient(circle at 35% 30%, #fff3a1 0%, #ffd94a 65%, #e5a800 100%)",
+  "radial-gradient(circle at 35% 30%, #ffd9d9 0%, #e45c5c 68%, #b32f2f 100%)",
+  "radial-gradient(circle at 35% 30%, #fff1e6 0%, #ffbe94 68%, #e08d58 100%)",
+  "radial-gradient(circle at 35% 30%, #fffdf7 0%, #fff0c2 68%, #e0c36e 100%)",
+  "radial-gradient(circle at 35% 30%, #e8f5ff 0%, #9bd0ff 68%, #5998d6 100%)"
+];
+const POP_WORDS = ["POP! 🎉", "HBD! 🎂", "21st! ✨", "ก๊าบ! 🐣", "LOVE! 💛"];
+
+function showPopWord(x, y) {
+  const el = document.createElement("span");
+  el.className = "pop-word";
+  el.textContent = POP_WORDS[Math.floor(Math.random() * POP_WORDS.length)];
+  el.style.left = `${x}px`;
+  el.style.top = `${y}px`;
+  document.body.appendChild(el);
+  window.setTimeout(() => el.remove(), 900);
+}
+
+function spawnBalloon() {
+  if (!balloonLayer || REDUCE_MOTION) return;
+  if (balloonLayer.childElementCount >= 6) return;
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "party-balloon";
+  btn.setAttribute("aria-label", "กดจิ้มลูกโป่ง");
+
+  // ลอยชิดขอบซ้ายหรือขวา ไม่บังข้อความตรงกลาง
+  const sideLeft = Math.random() > 0.5;
+  const xPct = sideLeft ? 2 + Math.random() * 11 : 87 + Math.random() * 9;
+  btn.style.left = `${xPct}%`;
+  btn.style.setProperty("--b-color", BALLOON_COLORS[Math.floor(Math.random() * BALLOON_COLORS.length)]);
+  btn.style.setProperty("--b-dur", `${15 + Math.random() * 9}s`);
+
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const r = btn.getBoundingClientRect();
+    const cx = r.left + r.width / 2;
+    const cy = r.top + r.height / 2;
+    btn.remove();
+    launchConfetti(cx, cy, 32);
+    launchFireworkBurst(cx, cy, 20);
+    showPopWord(cx, cy);
+  });
+
+  btn.addEventListener("animationend", () => btn.remove());
+  balloonLayer.appendChild(btn);
+}
+
+if (!REDUCE_MOTION) {
+  spawnBalloon();
+  window.setTimeout(spawnBalloon, 1800);
+  window.setInterval(spawnBalloon, 3600);
+}
+
+/* Tap Sparkles anywhere on open background */
+document.addEventListener("pointerdown", (e) => {
+  if (REDUCE_MOTION) return;
+  if (e.target.closest("button, a, input, textarea, .modal-dialog, .floating-player")) return;
+  const icons = ["✨", "💛", "🐣", "♪", "🍎"];
+  for (let i = 0; i < 4; i++) {
+    const sp = document.createElement("span");
+    sp.className = "tap-sparkle";
+    sp.textContent = icons[Math.floor(Math.random() * icons.length)];
+    sp.style.left = `${e.clientX}px`;
+    sp.style.top = `${e.clientY}px`;
+    const ang = (Math.PI * 2 * i) / 4 + Math.random() * 0.6;
+    const dist = 26 + Math.random() * 28;
+    sp.style.setProperty("--dx", `${Math.cos(ang) * dist}px`);
+    sp.style.setProperty("--dy", `${Math.sin(ang) * dist}px`);
+    document.body.appendChild(sp);
+    window.setTimeout(() => sp.remove(), 750);
+  }
+});
 
 /* =====================================================================
    Data Layer: Firestore (Quota-safe .get() + 5-min cache) + Fallback
    ===================================================================== */
 const statusBadge = document.getElementById("statusBadge");
 const refreshBtn = document.getElementById("refreshBtn");
-const backupBtn = document.getElementById("backupBtn");
 const letterCountEl = document.getElementById("letterCount");
 const songCountEl = document.getElementById("songCount");
 
@@ -328,12 +435,9 @@ function writeCache(items) {
 function loadLocalFallback() {
   try {
     const raw = JSON.parse(localStorage.getItem(LOCAL_KEY) || "null");
-    if (Array.isArray(raw) && raw.length) {
-      const hidden = new Set(readIdList(HIDDEN_SAMPLES_KEY));
-      return raw.filter((x) => !hidden.has(String(x.id || "")));
-    }
+    if (Array.isArray(raw) && raw.length) return raw;
   } catch {}
-  return visibleSamples();
+  return SAMPLE_LETTERS.slice();
 }
 
 function saveLocalFallback(items) {
@@ -378,7 +482,7 @@ async function fetchLetters(force = false) {
   try {
     const snap = await firestoreDb.collection(FIRESTORE_COLLECTION).get();
     if (snap.empty) {
-      letters = visibleSamples();
+      letters = SAMPLE_LETTERS.slice();
       if (statusBadge) statusBadge.textContent = "🟢 ออนไลน์พร้อมรับจดหมายฉบับแรก";
     } else {
       letters = snap.docs
@@ -396,10 +500,10 @@ async function fetchLetters(force = false) {
       if (statusBadge) statusBadge.textContent = "⏳ แสดงจดหมายที่แคชไว้ล่าสุด";
     } else {
       letters = loadLocalFallback();
-      if (statusBadge) statusBadge.textContent = "⚠️ เช็ก Firestore Rules ของ simxers_bd21_friends";
+      if (statusBadge) statusBadge.textContent = "⏳ โควตาวันนี้เต็มชั่วคราว (รีเซ็ต ~15:00 น.)";
     }
     syncViews();
-    if (force) showToast("รีเฟรชไม่สำเร็จ ลองเช็กการเชื่อมต่อหรือ Rules น้า", 2400);
+    if (force) showToast("รีเฟรชไม่สำเร็จ ลองใหม่อีกครั้งหลัง ~15:00 น.", 2600);
   } finally {
     if (refreshBtn) refreshBtn.disabled = false;
   }
@@ -413,24 +517,11 @@ function syncViews() {
 
 if (refreshBtn) refreshBtn.addEventListener("click", () => fetchLetters(true));
 
-/* สำรองจดหมายทั้งหมดเป็น .json */
-if (backupBtn) {
-  backupBtn.addEventListener("click", () => {
-    const blob = new Blob([JSON.stringify(letters, null, 2)], { type: "application/json;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "simxers-21-friends-backup.json";
-    a.click();
-    URL.revokeObjectURL(url);
-    showToast(`สำรองจดหมาย ${letters.length} ฉบับเป็น .json แล้ว! 💾`, 2200);
-  });
-}
-
 /* =====================================================================
-   Mixtape Player & Floating Audio Embed
+   Mixtape Player & Equalizer Bars
    ===================================================================== */
 const heroVinyl = document.getElementById("heroVinyl");
+const heroEqBars = document.getElementById("heroEqBars");
 const mixtapeNowText = document.getElementById("mixtapeNowText");
 const playMixtapeBtn = document.getElementById("playMixtapeBtn");
 const prevTrackBtn = document.getElementById("prevTrackBtn");
@@ -449,6 +540,7 @@ const fpReopenText = document.getElementById("fpReopenText");
 
 function setSpinState(active) {
   if (heroVinyl) heroVinyl.classList.toggle("is-spinning", active);
+  if (heroEqBars) heroEqBars.classList.toggle("is-active", active);
   const fpVinyl = floatingPlayer ? floatingPlayer.querySelector(".fp-vinyl") : null;
   if (fpVinyl) fpVinyl.classList.toggle("is-spinning", active);
   document.querySelectorAll(".song-disc").forEach((el) => {
@@ -624,7 +716,7 @@ function renderEnvelopes() {
 
     body.appendChild(label);
     btn.appendChild(body);
-    btn.addEventListener("click", () => openLetterModal(idx, false));
+    btn.addEventListener("click", () => openLetterModal(idx, true));
     envelopeGrid.appendChild(btn);
   });
 }
@@ -662,7 +754,7 @@ function updateModalSongActiveState() {
   if (playPill) playPill.textContent = active ? "♪ กำลังเล่น" : "▶ กดฟัง";
 }
 
-function openLetterModal(index, fireConfetti = false) {
+function openLetterModal(index, celebrate = false) {
   if (!letterModal || !modalStage || !letters.length) return;
   const total = letters.length;
   currentModalIndex = ((index % total) + total) % total;
@@ -742,13 +834,13 @@ function openLetterModal(index, fireConfetti = false) {
   modalStage.appendChild(sheet);
   updateModalSongActiveState();
 
-  const delBtn = document.getElementById("deleteLetterBtn");
-  if (delBtn) delBtn.hidden = !canDeleteLetter(lt);
-
   letterModal.hidden = false;
   document.body.classList.add("modal-open");
 
-  if (fireConfetti) launchConfetti(window.innerWidth / 2, window.innerHeight * 0.34, 42);
+  if (celebrate) {
+    launchFireworkBurst(window.innerWidth / 2, window.innerHeight * 0.28, 36);
+    launchConfetti(window.innerWidth / 2, window.innerHeight * 0.34, 46);
+  }
 }
 
 function cancelShuffle() {
@@ -779,8 +871,7 @@ function openRandomLetter() {
   }
 
   const pick = pool[Math.floor(Math.random() * pool.length)];
-  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (letters.length < 2 || reduce) {
+  if (letters.length < 2 || REDUCE_MOTION) {
     openLetterModal(pick.idx, true);
     return;
   }
@@ -788,14 +879,12 @@ function openRandomLetter() {
   isShuffling = true;
   letterModal.hidden = false;
   document.body.classList.add("modal-open");
-  const delBtn = document.getElementById("deleteLetterBtn");
-  if (delBtn) delBtn.hidden = true;
   if (modalCounter) modalCounter.textContent = "🎲 กำลังสุ่มซอง...";
   if (modalRandomBtn) modalRandomBtn.disabled = true;
   if (modalPrevBtn) modalPrevBtn.disabled = true;
   if (modalNextBtn) modalNextBtn.disabled = true;
 
-  const delays = [65, 70, 80, 95, 115, 145, 185, 230];
+  const delays = [60, 65, 70, 80, 95, 115, 145, 185, 235];
   let step = 0;
 
   function tick() {
@@ -846,69 +935,6 @@ window.addEventListener("keydown", (e) => {
   else if (e.key === "ArrowLeft") openLetterModal(currentModalIndex - 1, false);
   else if (e.key === "ArrowRight") openLetterModal(currentModalIndex + 1, false);
 });
-
-/* ลบจดหมาย (ลบการ์ดตัวอย่าง / การ์ดในเครื่อง / การ์ดที่ส่งจากเครื่องนี้) */
-const deleteLetterBtn = document.getElementById("deleteLetterBtn");
-if (deleteLetterBtn) {
-  deleteLetterBtn.addEventListener("click", async () => {
-    const lt = letters[currentModalIndex];
-    if (!lt) return;
-    const confirmed = window.confirm(`ต้องการลบจดหมายของ "${lt.sender || "ไม่ระบุชื่อ"}" ใช่ไหม?`);
-    if (!confirmed) return;
-
-    const id = String(lt.id || "");
-    deleteLetterBtn.disabled = true;
-
-    if (id.startsWith("sample-")) {
-      addIdToList(HIDDEN_SAMPLES_KEY, id);
-      letters = letters.filter((x) => String(x.id) !== id);
-      syncViews();
-      closeLetterModal();
-      showToast("ลบการ์ดตัวอย่างออกแล้ว! 💛", 2000);
-      deleteLetterBtn.disabled = false;
-      return;
-    }
-
-    if (id.startsWith("local-")) {
-      letters = letters.filter((x) => String(x.id) !== id);
-      saveLocalFallback(letters);
-      syncViews();
-      closeLetterModal();
-      showToast("ลบจดหมายในเครื่องแล้ว! 💛", 2000);
-      deleteLetterBtn.disabled = false;
-      return;
-    }
-
-    // จดหมายจริงบน Firestore
-    if (firestoreDb) {
-      try {
-        await firestoreDb.collection(FIRESTORE_COLLECTION).doc(id).delete();
-        letters = letters.filter((x) => String(x.id) !== id);
-        writeCache(letters);
-        syncViews();
-        closeLetterModal();
-        showToast("ลบจดหมายออกจากบอร์ดออนไลน์แล้ว! 🗑", 2200);
-      } catch (err) {
-        console.warn("ลบจดหมายบน Firestore ไม่สำเร็จ:", err);
-        const isPerm = err && err.code === "permission-denied";
-        const isQuota = err && (err.code === "resource-exhausted" || String(err.message || "").includes("Quota"));
-        if (isPerm) {
-          showToast("Rules ล็อกการลบบนเว็บไว้ (กันคนอื่นลบ) ลบได้ที่ Firebase Console หลัง 15:00 น. น้า", 3600);
-        } else if (isQuota) {
-          letters = letters.filter((x) => String(x.id) !== id);
-          writeCache(letters);
-          syncViews();
-          closeLetterModal();
-          showToast("ซ่อนออกจากเครื่องแล้ว (โควตาวันนี้เต็ม ลบจริงใน Firebase Console หลัง 15:00 น.)", 3800);
-        } else {
-          showToast("ลบไม่สำเร็จ ลองใหม่อีกครั้งน้า", 2400);
-        }
-      } finally {
-        deleteLetterBtn.disabled = false;
-      }
-    }
-  });
-}
 
 /* เซฟจดหมายเป็นรูป PNG */
 if (downloadLetterBtn) {
@@ -1036,7 +1062,6 @@ if (letterForm) {
       return;
     }
 
-    // ถ้าวางลิงก์ YouTube ไว้แต่ยังไม่ทันโหลด oEmbed ให้ดึงก่อนส่ง
     let songData = formState.song;
     const rawYt = youtubeInput ? youtubeInput.value.trim() : "";
     if (rawYt && (!songData || extractYouTubeId(rawYt) !== songData.videoId)) {
@@ -1060,7 +1085,6 @@ if (letterForm) {
     if (firestoreDb) {
       try {
         const docRef = await firestoreDb.collection(FIRESTORE_COLLECTION).add(newLetter);
-        addIdToList(MY_SENT_IDS_KEY, docRef.id);
         const cleanCurrent = letters.filter((x) => !String(x.id || "").startsWith("sample-"));
         letters = [{ ...newLetter, id: docRef.id }, ...cleanCurrent];
         writeCache(letters);
@@ -1069,7 +1093,6 @@ if (letterForm) {
         const localItem = { ...newLetter, id: `local-${Date.now()}` };
         letters = [localItem, ...letters];
         saveLocalFallback(letters);
-        showToast("บันทึกในเครื่องชั่วคราว (เช็ก Firestore Rules ของ simxers_bd21_friends)", 3200);
       }
     } else {
       const localItem = { ...newLetter, id: `local-${Date.now()}` };
@@ -1078,8 +1101,8 @@ if (letterForm) {
     }
 
     syncViews();
-    launchConfetti(window.innerWidth / 2, window.innerHeight * 0.4, 70);
-    showToast("ปิดผนึกและส่งจดหมายเรียบร้อยแล้ว! 💌🐣", 2600);
+    fireGrandFireworks();
+    showToast("ปิดผนึกและส่งจดหมายเรียบร้อยแล้ว! 💌🎆", 2800);
 
     if (messageInput) messageInput.value = "";
     if (youtubeInput) youtubeInput.value = "";
@@ -1093,5 +1116,12 @@ if (letterForm) {
   });
 }
 
-/* Initial Load */
+/* Initial Load + Subtle Welcome Fireworks */
 fetchLetters(false);
+if (!REDUCE_MOTION) {
+  window.setTimeout(() => {
+    launchFireworkBurst(window.innerWidth * 0.25, window.innerHeight * 0.24, 34);
+    launchFireworkBurst(window.innerWidth * 0.75, window.innerHeight * 0.24, 34);
+    launchConfetti(window.innerWidth / 2, window.innerHeight * 0.2, 50);
+  }, 550);
+}

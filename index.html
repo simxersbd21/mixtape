@@ -4,12 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sim's 21st Mixtape &amp; Secret Letters 💌🐣</title>
-  <meta name="description" content="สมุดเฟรนด์ชิปและเทปเพลงวันเกิด 21 ปี จากพี่ๆ สตรีมเมอร์และเพื่อนๆ ถึงน้องซิม (Sim Xers)" />
-  <!-- กันไม่ให้ Google จัดทำดัชนีหน้านี้ เพื่อเก็บเป็นเซอร์ไพรส์ -->
+  <meta name="description" content="สมุดเฟรนด์ชิปและเทปเพลงวันเกิด 21 ขวบ จากพี่ๆ เพื่อนๆ สตรีมเมอร์ถึงน้องซิม" />
   <meta name="robots" content="noindex, nofollow" />
 
   <meta property="og:title" content="Sim's 21st Mixtape & Secret Letters 💌🐣" />
-  <meta property="og:description" content="จดหมายลับและเพลงวันเกิด 21 ขวบ จากเพื่อนๆ และพี่สตรีมเมอร์ถึงน้องซิม" />
+  <meta property="og:description" content="สมุดเฟรนด์ชิปและเทปเพลงวันเกิด 21 ขวบ จากพี่ๆ เพื่อนๆ สตรีมเมอร์ถึงน้องซิม" />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#FFF8DC" />
 
@@ -21,18 +20,31 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Itim&family=Kanit:wght@400;500;600&family=Mali:wght@400;500;600;700&family=Mitr:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css?v=20261225e" />
+  <link rel="stylesheet" href="style.css?v=20261225f" />
 </head>
 <body>
-  <!-- Canvas สำหรับ Confetti -->
+  <!-- Canvas สำหรับ Confetti + Grand Fireworks -->
   <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
 
-  <!-- พื้นหลังโทนพาสเทลอบอุ่น -->
+  <!-- พื้นหลังโทนพาสเทลฉลองสุดอลังการ + โน้ตเพลง/ประกาย/เป็ดลอย -->
   <div class="bg-canvas" aria-hidden="true">
     <div class="blob blob-butter"></div>
     <div class="blob blob-peach"></div>
     <div class="blob blob-apple"></div>
+    <div class="ambient-sparkles">
+      <span class="amb-item amb-1">✨</span>
+      <span class="amb-item amb-2">♪</span>
+      <span class="amb-item amb-3">🐣</span>
+      <span class="amb-item amb-4">♫</span>
+      <span class="amb-item amb-5">🍎</span>
+      <span class="amb-item amb-6">⭐</span>
+      <span class="amb-item amb-7">💛</span>
+      <span class="amb-item amb-8">♪</span>
+    </div>
   </div>
+
+  <!-- เลเยอร์ลูกโป่งพาสเทลกดจิ้มแตกได้ -->
+  <div class="balloon-layer" id="balloonLayer" aria-hidden="true"></div>
 
   <!-- ปุ่มมุมขวาบน Copy Link -->
   <button type="button" id="copyLinkBtn" class="copy-btn" aria-label="คัดลอกลิงก์หน้านี้" title="คัดลอกลิงก์">
@@ -58,23 +70,47 @@
 
   <div class="page-wrapper">
     <!-- ===================================================
-         Header / Hero: Sim's 21st Mixtape & Secret Letters
+         Header / Hero: Grand 21st Birthday Premiere
          =================================================== -->
     <header class="hero-card fade-in-up" style="--delay: 0ms;">
-      <div class="hero-pill">
-        <span>💌</span>
-        <span>Secret Edition • For Sim Xers</span>
-        <span>🐣</span>
+      <!-- ธงราวปาร์ตี้ + ไฟประดับกระพริบ -->
+      <div class="bunting-bar" aria-hidden="true">
+        <span class="fairy-light fl-1"></span>
+        <span class="bunting-flag bf-butter"></span>
+        <span class="fairy-light fl-2"></span>
+        <span class="bunting-flag bf-apple"></span>
+        <span class="fairy-light fl-3"></span>
+        <span class="bunting-flag bf-peach"></span>
+        <span class="fairy-light fl-4"></span>
+        <span class="bunting-flag bf-sky"></span>
+        <span class="fairy-light fl-5"></span>
+        <span class="bunting-flag bf-butter"></span>
+        <span class="fairy-light fl-6"></span>
+        <span class="bunting-flag bf-apple"></span>
+        <span class="fairy-light fl-7"></span>
+      </div>
+
+      <div class="hero-badge-row">
+        <span class="hero-pill">
+          <span>💌</span>
+          <span>Secret Edition • For Sim Xers</span>
+          <span>🐣</span>
+        </span>
+        <span class="age-crown-badge">🎂 21st</span>
       </div>
 
       <h1 class="hero-title">Sim’s 21st Mixtape &amp; Letters</h1>
-      <p class="hero-subtitle">สมุดเฟรนด์ชิปและเทปเพลงวันเกิด 21 ขวบ จากพี่ๆ สตรีมเมอร์และเพื่อนๆ ถึงน้องซิม (6 มกราคม)</p>
+      <p class="hero-subtitle">สมุดเฟรนด์ชิปและเทปเพลงวันเกิด 21 ขวบ จากพี่ๆ เพื่อนๆ สตรีมเมอร์ถึงน้องซิม</p>
 
-      <!-- แถบปุ่มลัดหลัก -->
+      <!-- แถบปุ่มหลักสุดปึ้ง -->
       <div class="hero-actions">
-        <button type="button" class="btn-primary" id="playMixtapeBtn">
+        <button type="button" class="btn-primary btn-glow" id="playMixtapeBtn">
           <span>🎧</span>
           <span>เล่น Playlist รวม (<span id="songCount">0</span> เพลง)</span>
+        </button>
+        <button type="button" class="btn-fireworks" id="fireworksBtn">
+          <span>🎆</span>
+          <span>จุดพลุฉลอง 21 ขวบ!</span>
         </button>
         <button type="button" class="btn-secondary" id="randomEnvelopeBtn">
           <span>🎲</span>
@@ -86,11 +122,10 @@
         </a>
       </div>
 
-      <!-- สถิติเล็กๆ & ปุ่มจัดการ -->
+      <!-- สถิติเล็กๆ (เอาปุ่มสำรอง JSON ออกแล้ว) -->
       <div class="hero-meta-row">
         <span class="status-badge" id="statusBadge">กำลังเชื่อมต่อ...</span>
         <button type="button" class="chip-btn" id="refreshBtn" title="ดึงจดหมายล่าสุด">↻ รีเฟรช</button>
-        <button type="button" class="chip-btn" id="backupBtn" title="ดาวน์โหลดจดหมายทั้งหมดเป็นไฟล์ JSON">💾 สำรอง .json</button>
       </div>
     </header>
 
@@ -101,8 +136,13 @@
       <div class="mixtape-head">
         <div class="mixtape-title-row">
           <span class="mini-vinyl" id="heroVinyl" aria-hidden="true"></span>
-          <div>
-            <h2 class="mixtape-heading">Sim’s 21st Mixtape</h2>
+          <div class="mixtape-info">
+            <div class="mixtape-heading-row">
+              <h2 class="mixtape-heading">Sim’s 21st Mixtape</h2>
+              <div class="eq-bars" id="heroEqBars" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+            </div>
             <p class="mixtape-now" id="mixtapeNowText">กดที่ชื่อเพลงในการ์ด หรือกดปุ่มด้านบนเพื่อเริ่มฟัง</p>
           </div>
         </div>
@@ -137,7 +177,7 @@
       <div class="section-header">
         <span class="section-badge">✍️ เขียนถึงน้องซิม</span>
         <h2 class="section-title">ส่งจดหมาย + มอบเพลง 1 เพลง</h2>
-        <p class="section-desc">เขียนได้ยาวเต็มที่สูงสุด 1,500 ตัวอักษร แนบลิงก์ YouTube เพื่อฝากเพลงไว้ในการ์ดได้เลย</p>
+        <p class="section-desc">ฝากข้อความยาวๆ จากใจ พร้อมแนบเพลงโปรดจาก YouTube มอบเป็นของขวัญให้น้องซิมได้เลย</p>
       </div>
 
       <!-- ฟอร์มเขียนจดหมาย -->
@@ -178,10 +218,10 @@
           <button type="button" class="chip-btn" id="clearYtBtn">ลบเพลง</button>
         </div>
 
-        <!-- จดหมายยาว -->
+        <!-- ข้อความถึงน้องซิม (เอาวงเล็บออกแล้ว) -->
         <div class="control-group">
           <div class="label-row">
-            <label class="control-label" for="messageInput">ข้อความถึงน้องซิม (ขึ้นย่อหน้าใหม่ได้เต็มที่) *</label>
+            <label class="control-label" for="messageInput">ข้อความถึงน้องซิม *</label>
             <span class="char-count"><span id="charCount">0</span>/1500</span>
           </div>
           <textarea
@@ -234,7 +274,7 @@
         </div>
 
         <div class="submit-row">
-          <button type="submit" class="btn-primary submit-letter-btn" id="submitLetterBtn">
+          <button type="submit" class="btn-primary btn-glow submit-letter-btn" id="submitLetterBtn">
             <span>ปิดผนึกและส่งซองจดหมาย 💌</span>
           </button>
         </div>
@@ -266,14 +306,14 @@
     <div class="fp-frame-wrap" id="fpFrameWrap"></div>
   </aside>
 
-  <!-- Mini Pill ตอนย่อเครื่องเล่น (เพื่อให้เปิดกลับได้ง่าย) -->
+  <!-- Mini Pill ตอนย่อเครื่องเล่น -->
   <button type="button" class="fp-reopen-pill" id="fpReopenPill" hidden>
     <span class="fp-reopen-dot" aria-hidden="true"></span>
     <span id="fpReopenText">กำลังเล่นเพลง</span>
   </button>
 
   <!-- ===================================================
-       Spotlight Letter Reader Modal (อ่านจดหมายฉบับเต็ม)
+       Spotlight Letter Reader Modal (เอาปุ่มลบออกแล้ว)
        =================================================== -->
   <div class="letter-modal" id="letterModal" hidden role="dialog" aria-modal="true" aria-label="อ่านจดหมายอวยพร">
     <div class="modal-backdrop" id="modalBackdrop"></div>
@@ -281,7 +321,6 @@
       <div class="modal-top">
         <span class="modal-counter" id="modalCounter">ฉบับที่ 1 / 1</span>
         <div class="modal-top-actions">
-          <button type="button" class="chip-btn chip-danger" id="deleteLetterBtn" hidden>🗑 ลบใบนี้</button>
           <button type="button" class="chip-btn" id="downloadLetterBtn">📸 เซฟ PNG</button>
           <button type="button" class="modal-close" id="modalCloseBtn" aria-label="ปิดจดหมาย">✕</button>
         </div>
@@ -302,10 +341,10 @@
   <!-- html2canvas สำหรับเซฟจดหมายเป็นรูป PNG -->
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
 
-  <!-- Firebase Firestore SDK (เชื่อมโปรเจกต์ simxers-bd21 คนละ Collection ไม่ปนกับบอร์ดพี่แชท) -->
+  <!-- Firebase Firestore SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" defer></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js" defer></script>
 
-  <script src="script.js?v=20261225e" defer></script>
+  <script src="script.js?v=20261225f" defer></script>
 </body>
 </html>
