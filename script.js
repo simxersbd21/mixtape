@@ -10,7 +10,7 @@
    3. กด Add app -> Web (</>) แล้วคัดลอกค่า firebaseConfig มาวางทับด้านล่างนี้
    (เมื่อวางค่าจริงแล้ว เว็บจะเชื่อมออนไลน์แบบ Realtime อัตโนมัติทันที!)
    ===================================================================== */
-const FIRESTORE_COLLECTION = "simxers_bd21_wishes";
+const FIRESTORE_COLLECTION = "simxers_bd21_friends";
 const firebaseConfig = {
   apiKey: "AIzaSyDUj0XFVP_80mM0gKQkFOVSih_Hz1l-YRE",
   authDomain: "simxers-bd21.firebaseapp.com",
