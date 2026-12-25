@@ -20,27 +20,20 @@ const firebaseConfig = {
   appId: "1:501896904477:web:a7a377423bb10e7aec2bf4",
   measurementId: "G-NB3BL5EK9V"
 };
-
-const isFirebaseConfigured =
-  Boolean(firebaseConfig.apiKey) &&
-  Boolean(firebaseConfig.projectId) &&
-  !firebaseConfig.apiKey.startsWith("YOUR_") &&
-  !firebaseConfig.projectId.startsWith("YOUR_");
-
 let firestoreDb = null;
-if (isFirebaseConfigured && window.firebase && typeof window.firebase.initializeApp === "function") {
+if (window.firebase && typeof window.firebase.initializeApp === "function") {
   try {
     if (!window.firebase.apps.length) {
       window.firebase.initializeApp(firebaseConfig);
     }
     firestoreDb = window.firebase.firestore();
   } catch (err) {
-    console.warn("ไม่สามารถเชื่อมต่อ Firebase ได้ จะสลับใช้ localStorage แทน:", err);
+    console.warn("เชื่อมต่อ Firebase ไม่สำเร็จ จะใช้ข้อมูลในเครื่องชั่วคราว:", err);
   }
 }
-
-const STORAGE_KEY = "simxers_bd21_wishes_v4";
-const REACTED_KEY = "simxers_bd21_reacted_v1";
+const LOCAL_KEY = "simxers_bd21_friends_local_v1";
+const CACHE_KEY = "simxers_bd21_friends_cache_v1";
+const CACHE_TTL_MS = 5 * 60 * 1000;
 
 /* =====================================================================
    Helper: Toast Notification
