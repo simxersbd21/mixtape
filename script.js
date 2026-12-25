@@ -34,6 +34,37 @@ if (window.firebase && typeof window.firebase.initializeApp === "function") {
 const LOCAL_KEY = "simxers_bd21_friends_local_v2";
 const CACHE_KEY = "simxers_bd21_friends_cache_v1";
 const CACHE_TTL_MS = 5 * 60 * 1000;
+const MY_SENT_IDS_KEY = "simxers_bd21_friends_mine_v1";
+const HIDDEN_SAMPLES_KEY = "simxers_bd21_friends_hidden_samples_v1";
+
+function readIdList(key) {
+  try {
+    const arr = JSON.parse(localStorage.getItem(key) || "[]");
+    return Array.isArray(arr) ? arr.map(String) : [];
+  } catch { return []; }
+}
+
+function addIdToList(key, id) {
+  const sid = String(id || "");
+  if (!sid) return;
+  const list = readIdList(key);
+  if (!list.includes(sid)) {
+    list.push(sid);
+    try { localStorage.setItem(key, JSON.stringify(list)); } catch {}
+  }
+}
+
+function visibleSamples() {
+  const hidden = new Set(readIdList(HIDDEN_SAMPLES_KEY));
+  return SAMPLE_LETTERS.filter((s) => !hidden.has(String(s.id)));
+}
+
+function canDeleteLetter(lt) {
+  if (!lt || lt.id == null) return false;
+  const sid = String(lt.id);
+  if (sid.startsWith("sample-") || sid.startsWith("local-")) return true;
+  return readIdList(MY_SENT_IDS_KEY).includes(sid);
+}
 
 /* ตัวอย่างจดหมาย 2 ฉบับ (Aefsuki & Justxers) */
 const SAMPLE_LETTERS = [
@@ -300,9 +331,12 @@ function writeCache(items) {
 function loadLocalFallback() {
   try {
     const raw = JSON.parse(localStorage.getItem(LOCAL_KEY) || "null");
-    if (Array.isArray(raw) && raw.length) return raw;
+    if (Array.isArray(raw) && raw.length) {
+      const hidden = new Set(readIdList(HIDDEN_SAMPLES_KEY));
+      return raw.filter((x) => !hidden.has(String(x.id || "")));
+    }
   } catch {}
-  return SAMPLE_LETTERS.slice();
+  return visibleSamples();
 }
 
 function saveLocalFallback(items) {
@@ -347,7 +381,7 @@ async function fetchLetters(force = false) {
   try {
     const snap = await firestoreDb.collection(FIRESTORE_COLLECTION).get();
     if (snap.empty) {
-      letters = SAMPLE_LETTERS.slice();
+      letters = visibleSamples();
       if (statusBadge) statusBadge.textContent = "🟢 ออนไลน์พร้อมรับจดหมายฉบับแรก";
     } else {
       letters = snap.docs
@@ -711,6 +745,9 @@ function openLetterModal(index, fireConfetti = false) {
   modalStage.appendChild(sheet);
   updateModalSongActiveState();
 
+  const delBtn = document.getElementById("deleteLetterBtn");
+  if (delBtn) delBtn.hidden = !canDeleteLetter(lt);
+
   letterModal.hidden = false;
   document.body.classList.add("modal-open");
 
@@ -754,6 +791,8 @@ function openRandomLetter() {
   isShuffling = true;
   letterModal.hidden = false;
   document.body.classList.add("modal-open");
+  const delBtn = document.getElementById("deleteLetterBtn");
+  if (delBtn) delBtn.hidden = true;
   if (modalCounter) modalCounter.textContent = "🎲 กำลังสุ่มซอง...";
   if (modalRandomBtn) modalRandomBtn.disabled = true;
   if (modalPrevBtn) modalPrevBtn.disabled = true;
@@ -810,6 +849,69 @@ window.addEventListener("keydown", (e) => {
   else if (e.key === "ArrowLeft") openLetterModal(currentModalIndex - 1, false);
   else if (e.key === "ArrowRight") openLetterModal(currentModalIndex + 1, false);
 });
+
+/* ลบจดหมาย (ลบการ์ดตัวอย่าง / การ์ดในเครื่อง / การ์ดที่ส่งจากเครื่องนี้) */
+const deleteLetterBtn = document.getElementById("deleteLetterBtn");
+if (deleteLetterBtn) {
+  deleteLetterBtn.addEventListener("click", async () => {
+    const lt = letters[currentModalIndex];
+    if (!lt) return;
+    const confirmed = window.confirm(`ต้องการลบจดหมายของ "${lt.sender || "ไม่ระบุชื่อ"}" ใช่ไหม?`);
+    if (!confirmed) return;
+
+    const id = String(lt.id || "");
+    deleteLetterBtn.disabled = true;
+
+    if (id.startsWith("sample-")) {
+      addIdToList(HIDDEN_SAMPLES_KEY, id);
+      letters = letters.filter((x) => String(x.id) !== id);
+      syncViews();
+      closeLetterModal();
+      showToast("ลบการ์ดตัวอย่างออกแล้ว! 💛", 2000);
+      deleteLetterBtn.disabled = false;
+      return;
+    }
+
+    if (id.startsWith("local-")) {
+      letters = letters.filter((x) => String(x.id) !== id);
+      saveLocalFallback(letters);
+      syncViews();
+      closeLetterModal();
+      showToast("ลบจดหมายในเครื่องแล้ว! 💛", 2000);
+      deleteLetterBtn.disabled = false;
+      return;
+    }
+
+    // จดหมายจริงบน Firestore
+    if (firestoreDb) {
+      try {
+        await firestoreDb.collection(FIRESTORE_COLLECTION).doc(id).delete();
+        letters = letters.filter((x) => String(x.id) !== id);
+        writeCache(letters);
+        syncViews();
+        closeLetterModal();
+        showToast("ลบจดหมายออกจากบอร์ดออนไลน์แล้ว! 🗑", 2200);
+      } catch (err) {
+        console.warn("ลบจดหมายบน Firestore ไม่สำเร็จ:", err);
+        const isPerm = err && err.code === "permission-denied";
+        const isQuota = err && (err.code === "resource-exhausted" || String(err.message || "").includes("Quota"));
+        if (isPerm) {
+          showToast("Rules ล็อกการลบบนเว็บไว้ (กันคนอื่นลบ) ลบได้ที่ Firebase Console หลัง 15:00 น. น้า", 3600);
+        } else if (isQuota) {
+          letters = letters.filter((x) => String(x.id) !== id);
+          writeCache(letters);
+          syncViews();
+          closeLetterModal();
+          showToast("ซ่อนออกจากเครื่องแล้ว (โควตาวันนี้เต็ม ลบจริงใน Firebase Console หลัง 15:00 น.)", 3800);
+        } else {
+          showToast("ลบไม่สำเร็จ ลองใหม่อีกครั้งน้า", 2400);
+        }
+      } finally {
+        deleteLetterBtn.disabled = false;
+      }
+    }
+  });
+}
 
 /* เซฟจดหมายเป็นรูป PNG */
 if (downloadLetterBtn) {
@@ -961,6 +1063,7 @@ if (letterForm) {
     if (firestoreDb) {
       try {
         const docRef = await firestoreDb.collection(FIRESTORE_COLLECTION).add(newLetter);
+        addIdToList(MY_SENT_IDS_KEY, docRef.id);
         const cleanCurrent = letters.filter((x) => !String(x.id || "").startsWith("sample-"));
         letters = [{ ...newLetter, id: docRef.id }, ...cleanCurrent];
         writeCache(letters);
